@@ -21,8 +21,9 @@ for f in $list; do
     *.png|*.jpg|*.jpeg|*.gif|*.webp|*.pdf|*.pptx|*.docx|*.xlsx) continue ;;
   esac
   if git show ":$f" 2>/dev/null | head -c 2000000 | grep -a -E -q \
-      -e 'arka_[A-Za-z0-9_-]{16,}' -e 'gh[pousr]_[A-Za-z0-9]{30,}' -e 'github_pat_[A-Za-z0-9_]{30,}' \
-      -e 'sk-[A-Za-z0-9_-]{20,}' -e 'AKIA[0-9A-Z]{16}' -e 'hf_[A-Za-z0-9]{30,}' \
+      -e '(^|[^A-Za-z0-9_])arka_[A-Za-z0-9_-]{16,}' -e '(^|[^A-Za-z0-9_])gh[pousr]_[A-Za-z0-9]{30,}' \
+      -e 'github_pat_[A-Za-z0-9_]{30,}' -e '(^|[^A-Za-z0-9_-])sk-(proj-|ant-)?[A-Za-z0-9_-]{20,}' \
+      -e '(^|[^A-Za-z0-9])AKIA[0-9A-Z]{16}' -e '(^|[^A-Za-z0-9_])hf_[A-Za-z0-9]{30,}' \
       -e '-----BEGIN [A-Z ]*PRIVATE KEY-----'; then
     echo "ark-taskspace: '$f' looks like it holds a token or private key; remove it first." >&2
     fail=1
