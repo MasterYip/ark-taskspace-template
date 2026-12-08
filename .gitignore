@@ -148,3 +148,7 @@ desktop.ini
 **/artifacts/**/site/
 **/artifacts/**/env/
 **/artifacts/**/vendor/
+
+# per-run code snapshots: the code base has its own remote; these are copies
+**/train/**/PDPlanner/
+**/analysis/**/PDPlanner/
