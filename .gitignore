@@ -170,3 +170,9 @@ pnpm-lock.yaml
 yarn.lock
 uv.lock
 poetry.lock
+
+# vendored fonts
+*.ttf
+*.otf
+*.woff
+*.woff2
