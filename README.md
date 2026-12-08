@@ -22,7 +22,7 @@ Folder names are unique across devices, because the task ID is unique in the pro
 
 | Kept | Left out (`.gitignore`) |
 | --- | --- |
-| scripts, configs, prompts, notes, reports, chosen figures, small results | `downloads/`, `artifacts/`, `renders/`, `logs/` |
+| scripts, configs, prompts, notes, reports, chosen figures, small results | `downloads/`, `artifacts/`, `renders/`, `logs/`; test runtimes, agent homes, browser profiles, builds, databases |
 | `LARGE_FILES.tsv` | environments and caches (`.venv`, `node_modules`, `__pycache__`, ...) |
 | | weights (`*.safetensors`, `*.ckpt`, `*.pt`, ...), data arrays (`*.npy`, `*.zarr`, ...) |
 | | video/audio, archives, binaries, logs, secrets |

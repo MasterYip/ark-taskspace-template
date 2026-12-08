@@ -24,6 +24,30 @@ site-packages/
 wandb/
 mlruns/
 
+# test environments, agent homes, browser profiles, builds
+runtime/
+*-runtime/
+test-runtime/
+fake-home/
+*-home/
+.codex/
+.claude/
+chrome-profile/
+*-profile/
+frames/
+bin/
+build/
+dist/
+*-build/
+out/
+target/
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-wal
+*.db-shm
+
 # model weights
 *.safetensors
 *.safetensors.part
