@@ -119,3 +119,29 @@ id_ed25519*
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# authored text under artifacts/ stays in git (D-0260, option a);
+# environments, checkouts, caches and test homes under artifacts/ stay out
+!artifacts/
+**/artifacts/**
+!**/artifacts/**/
+!**/artifacts/**/*.md
+!**/artifacts/**/*.py
+!**/artifacts/**/*.sh
+!**/artifacts/**/*.ps1
+!**/artifacts/**/*.ipynb
+!**/artifacts/**/*.tex
+!**/artifacts/**/*.bib
+**/artifacts/**/node_modules/
+**/artifacts/**/.venv/
+**/artifacts/**/venv/
+**/artifacts/**/site-packages/
+**/artifacts/**/__pycache__/
+**/artifacts/**/.cache/
+**/artifacts/**/build/
+**/artifacts/**/dist/
+**/artifacts/**/test-runtime/
+**/artifacts/**/fake-home/
+**/artifacts/**/codex-home/
+**/artifacts/**/third_party/
+**/artifacts/**/vendor/

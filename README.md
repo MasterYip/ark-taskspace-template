@@ -27,6 +27,8 @@ Folder names are unique across devices, because the task ID is unique in the pro
 | | weights (`*.safetensors`, `*.ckpt`, `*.pt`, ...), data arrays (`*.npy`, `*.zarr`, ...) |
 | | video/audio, archives, binaries, logs, secrets |
 
+Under `artifacts/`, hand-written text and code is still kept: `.md`, `.py`, `.sh`, `.ps1`, `.ipynb`, `.tex` and `.bib` files are tracked, while environments, vendored checkouts, caches and test homes under `artifacts/` stay ignored (decision D-0260). Generated outputs stay out.
+
 The pre-commit hook refuses any staged file over **5 MB** (`max_mb` in `.taskspace`, or `ARK_TS_MAX_MB`; adjustable, not a hard rule) and anything that looks like a token or private key.
 
 ## Large files
