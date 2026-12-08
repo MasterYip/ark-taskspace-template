@@ -1,0 +1,6 @@
+# Task-space settings (tracked). One `key = value` per line.
+# max_mb: size guard for committed files, in MB (default 5).
+max_mb = 5
+# store: where important large files are copied (folder or user@host:/path).
+# Leave it out here if it names a private host; use ARK_TS_LARGE_STORE instead.
+# store = /mnt/nas/<you>/taskspace-large/<project>

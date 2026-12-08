@@ -1,7 +1,10 @@
 #!/bin/sh
 # ARK task-space guard: refuse large files and obvious secrets in staged files.
-# Limit: ARK_TS_MAX_MB (default 20). Bypass once, deliberately: git commit --no-verify
-max_mb=${ARK_TS_MAX_MB:-20}
+# Size limit (MB): env ARK_TS_MAX_MB, else `max_mb = N` in .taskspace, else 5.
+# It is a guard, not a hard rule: raise it per repo, or bypass one commit with
+#   git commit --no-verify
+cfg_mb=$(sed -n 's/^[[:space:]]*max_mb[[:space:]]*=[[:space:]]*\([0-9][0-9]*\).*/\1/p' "$(git rev-parse --show-toplevel)/.taskspace" 2>/dev/null | head -n 1)
+max_mb=${ARK_TS_MAX_MB:-${cfg_mb:-5}}
 max=$((max_mb * 1024 * 1024))
 list=$(git -c core.quotepath=off diff --cached --name-only --diff-filter=AM)
 [ -z "$list" ] && exit 0
@@ -12,7 +15,7 @@ IFS='
 for f in $list; do
   size=$(git cat-file -s ":$f" 2>/dev/null || echo 0)
   if [ "$size" -gt "$max" ]; then
-    echo "ark-taskspace: '$f' is $((size / 1048576)) MB (limit ${max_mb} MB)." >&2
+    echo "ark-taskspace: '$f' is $(awk "BEGIN{printf \"%.1f\", $size/1048576}") MB (limit ${max_mb} MB; raise max_mb in .taskspace if this file belongs in git)." >&2
     echo "  Rebuildable: add an ignore rule. Important: python tools/taskspace.py large add '$f' --why '...'" >&2
     fail=1
     continue

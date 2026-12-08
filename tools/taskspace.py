@@ -60,13 +60,7 @@ def store_of(r, arg):
 
 
 def _store_raw(r, arg):
-    s = arg or os.environ.get("ARK_TS_LARGE_STORE")
-    cfg = os.path.join(r, ".taskspace")
-    if not s and os.path.exists(cfg):
-        for line in open(cfg, encoding="utf-8"):
-            k, _, v = line.partition("=")
-            if k.strip() == "store":
-                s = v.strip()
+    s = arg or os.environ.get("ARK_TS_LARGE_STORE") or config(r, "store")
     if not s:
         sys.exit("no store: pass --store, set ARK_TS_LARGE_STORE, or add `store = ...` to .taskspace")
     return s
@@ -123,9 +117,37 @@ def pick(rows, paths, r):
     return [x for x in rows if x["path"] in want]
 
 
+TEXT_EXT = {".md", ".txt", ".py", ".sh", ".ps1", ".json", ".yaml", ".yml", ".toml", ".csv", ".tsv", ".tex", ".bib",
+            ".js", ".ts", ".html", ".css", ".go", ".java", ".c", ".cpp", ".h", ".ipynb", ".cfg", ".ini", ".xml", ".svg", ".rst"}
+
+
+def config(r, key, default=None):
+    p = os.path.join(r, ".taskspace")
+    if os.path.exists(p):
+        for line in open(p, encoding="utf-8"):
+            k, _, v = line.partition("=")
+            if k.strip() == key:
+                return v.strip()
+    return default
+
+
+def max_mb(r):
+    return int(os.environ.get("ARK_TS_MAX_MB") or config(r, "max_mb", "5"))
+
+
+def is_text(p):
+    if os.path.splitext(p)[1].lower() in TEXT_EXT or os.path.basename(p) in (".gitignore", ".gitattributes", ".taskspace"):
+        return True
+    try:
+        with open(p, "rb") as f:
+            return b"\0" not in f.read(8192)
+    except OSError:
+        return False
+
+
 def cmd_check(a):
     r = root()
-    max_b = int(os.environ.get("ARK_TS_MAX_MB", "20")) * 1048576
+    max_b = max_mb(r) * 1048576
     tracked = subprocess.run(["git", "-c", "core.quotepath=off", "ls-files", "-z"], cwd=r, capture_output=True).stdout.decode().split("\0")
     sizes = []
     for f in filter(None, tracked):
@@ -133,10 +155,13 @@ def cmd_check(a):
         if os.path.isfile(p):
             sizes.append((os.path.getsize(p), f))
     total = sum(s for s, _ in sizes)
-    print(f"tracked: {len(sizes)} files, {total / 1e6:.1f} MB")
+    binary = sum(s for s, f in sizes if not is_text(os.path.join(r, f)))
+    print(f"tracked: {len(sizes)} files, {total / 1e6:.1f} MB; binary {binary / 1e6:.1f} MB ({100 * binary / (total or 1):.0f}%)")
+    if total and binary / total > 0.5:
+        print("  note: the repo should be mostly text; keep only binary files that matter (figures you cite, final PDFs)")
     for s, f in sorted(sizes, reverse=True)[: a.top]:
         print(f"  {s / 1e6:9.1f} MB  {f}")
-    listed = {x["path"] for x in load(r)}
+    listed = {x["path"] for x in load(r)} | {f for _, f in sizes}
     big = []
     for dp, dn, fn in os.walk(r):
         dn[:] = [d for d in dn if d != ".git"]
@@ -148,7 +173,7 @@ def cmd_check(a):
                 continue
             if s > max_b and rel(r, p) not in listed:
                 big.append((s, rel(r, p)))
-    print(f"large files (> {max_b // 1048576} MB) not in {MANIFEST}: {len(big)}, {sum(s for s, _ in big) / 1e9:.2f} GB")
+    print(f"untracked files over {max_b // 1048576} MB not in {MANIFEST}: {len(big)}, {sum(s for s, _ in big) / 1e9:.2f} GB")
     for s, f in sorted(big, reverse=True)[: a.top]:
         print(f"  {s / 1e9:9.2f} GB  {f}")
     print("  (fine if rebuildable; add the ones that matter with: large add PATH --why ...)")

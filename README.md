@@ -27,7 +27,7 @@ Folder names are unique across devices, because the task ID is unique in the pro
 | | weights (`*.safetensors`, `*.ckpt`, `*.pt`, ...), data arrays (`*.npy`, `*.zarr`, ...) |
 | | video/audio, archives, binaries, logs, secrets |
 
-The pre-commit hook refuses any staged file over **20 MB** (`ARK_TS_MAX_MB`) and anything that looks like a token or private key.
+The pre-commit hook refuses any staged file over **5 MB** (`max_mb` in `.taskspace`, or `ARK_TS_MAX_MB`; adjustable, not a hard rule) and anything that looks like a token or private key.
 
 ## Large files
 
