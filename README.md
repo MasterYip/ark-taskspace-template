@@ -31,7 +31,9 @@ The pre-commit hook refuses any staged file over **5 MB** (`max_mb` in `.taskspa
 
 ## Large files
 
-Most large files are rebuildable (downloads, intermediate checkpoints, renders) and are **not** backed up. Only the ones that matter are copied:
+Most large files are rebuildable (downloads, intermediate checkpoints, renders) and are **not** backed up. Only the ones that matter are copied.
+
+Final productions follow the same rule: a delivered video, a talk deck (`.pptx`), a Visio diagram, or a large figure is **not committed**. Add it to `LARGE_FILES.tsv` so the record and the copy live on, and keep the source (slides, LaTeX, the render script) in git:
 
 ```bash
 python tools/taskspace.py large add 20261208_T-0042-x/artifacts/final.ckpt --why "accepted model for the paper" --origin "train.py run 3"

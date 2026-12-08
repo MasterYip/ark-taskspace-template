@@ -176,7 +176,7 @@ def cmd_check(a):
     print(f"untracked files over {max_b // 1048576} MB not in {MANIFEST}: {len(big)}, {sum(s for s, _ in big) / 1e9:.2f} GB")
     for s, f in sorted(big, reverse=True)[: a.top]:
         print(f"  {s / 1e9:9.2f} GB  {f}")
-    print("  (fine if rebuildable; add the ones that matter with: large add PATH --why ...)")
+    print("  (fine if rebuildable; final videos, talk decks and large figures: large add PATH --why ...)")
 
 
 def cmd_add(a):

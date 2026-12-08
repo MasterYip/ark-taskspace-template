@@ -71,6 +71,12 @@ target/
 *.arrow
 
 # media, archives, binaries
+# final productions (talk decks, delivered video, large images) go in LARGE_FILES.tsv,
+# with a copy in the store; they are not committed as blobs
+*.ppt
+*.pptx
+*.vsdx
+*.pma
 *.mp4
 *.mov
 *.mkv
