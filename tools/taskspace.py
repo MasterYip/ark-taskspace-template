@@ -55,6 +55,11 @@ def rel(r, p):
 
 
 def store_of(r, arg):
+    s = _store_raw(r, arg)
+    return s if is_remote(s) else os.path.abspath(s)
+
+
+def _store_raw(r, arg):
     s = arg or os.environ.get("ARK_TS_LARGE_STORE")
     cfg = os.path.join(r, ".taskspace")
     if not s and os.path.exists(cfg):
