@@ -1,0 +1,91 @@
+# ARK task-space template: git keeps what people and agents write.
+# Rebuildable inputs and outputs stay out; important large files go in LARGE_FILES.tsv.
+
+# ARK folder convention: inputs and rebuildable outputs
+downloads/
+artifacts/
+renders/
+logs/
+# a task may keep small chosen outputs here (still subject to the 20 MB guard)
+!artifacts/keep/
+!artifacts/keep/**
+
+# environments and caches
+.venv/
+venv/
+*-venv/
+.venv*/
+node_modules/
+__pycache__/
+site-packages/
+.cache/
+.pytest_cache/
+.ipynb_checkpoints/
+wandb/
+mlruns/
+
+# model weights
+*.safetensors
+*.safetensors.part
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.onnx
+*.gguf
+
+# data arrays and stores
+*.npy
+*.npz
+*.zarr/
+*.h5
+*.hdf5
+*.parquet
+*.pkl
+*.pickle
+*.lmdb/
+*.arrow
+
+# media, archives, binaries
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.wav
+*.flac
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.*
+*.tgz
+*.exe
+*.dll
+*.so
+*.whl
+*.apk
+*.dmg
+*.msi
+*.iso
+
+# logs and runtime files
+*.log
+*.pid
+*.sock
+events.out.tfevents.*
+
+# secrets
+.env
+.env.*
+*.key
+*.pem
+*token*
+*secret*
+id_rsa*
+id_ed25519*
+
+# OS and editor
+.DS_Store
+Thumbs.db
+desktop.ini

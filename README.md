@@ -1,0 +1,64 @@
+# ARK task space
+
+This repository is one ARK project's **task space**: one folder per ARK task, on every device that works on the project. Each device clones this repo at the task-space path registered for it in ARK (Settings › Setup). Git keeps what people and agents write; everything rebuildable stays out.
+
+## Layout
+
+```text
+<task space>/
+  20261208_T-0464-short-name/   one ARK task (YYYYMMDD_<task ID>-<name>)
+    README.md                   goal, protocol, state, results (copy _template/README.md)
+    scripts/ notes/ results/    tracked
+    artifacts/                  rebuildable outputs: ignored (artifacts/keep/ is tracked)
+    downloads/ renders/ logs/   ignored
+  archived/                     finished tasks, moved here when closed
+  LARGE_FILES.tsv               manifest of large files that git does not hold
+  tools/                        hooks and helper
+```
+
+Folder names are unique across devices, because the task ID is unique in the project, so two devices never write the same folder. Never rename a task folder; ARK links point at it.
+
+## What git keeps
+
+| Kept | Left out (`.gitignore`) |
+| --- | --- |
+| scripts, configs, prompts, notes, reports, chosen figures, small results | `downloads/`, `artifacts/`, `renders/`, `logs/` |
+| `LARGE_FILES.tsv` | environments and caches (`.venv`, `node_modules`, `__pycache__`, ...) |
+| | weights (`*.safetensors`, `*.ckpt`, `*.pt`, ...), data arrays (`*.npy`, `*.zarr`, ...) |
+| | video/audio, archives, binaries, logs, secrets |
+
+The pre-commit hook refuses any staged file over **20 MB** (`ARK_TS_MAX_MB`) and anything that looks like a token or private key.
+
+## Large files
+
+Most large files are rebuildable (downloads, intermediate checkpoints, renders) and are **not** backed up. Only the ones that matter are copied:
+
+```bash
+python tools/taskspace.py large add 20261208_T-0042-x/artifacts/final.ckpt --why "accepted model for the paper" --origin "train.py run 3"
+python tools/taskspace.py large push        # copies important rows to the store, checks sha256
+git add LARGE_FILES.tsv && git commit -m "T-0042: record final checkpoint"
+```
+
+- `--not-important` records where a file came from without copying it.
+- The store is `--store`, `ARK_TS_LARGE_STORE`, or `store = ...` in `.taskspace`: a folder such as `/mnt/nas/masteryip/taskspace-large/<project>`, or `user@host:/path` over scp for devices that cannot mount it.
+- `large verify` checks the copies; `large fetch` restores them on another device.
+
+## Set up on a device
+
+```bash
+git clone <remote> <task space path>          # or: git init + git remote add + git pull, in an existing folder
+sh tools/install-hooks.sh                      # Windows: powershell -File tools/install-hooks.ps1
+python tools/taskspace.py check                # tracked size, large files not in the manifest
+```
+
+## Daily use (people and agents)
+
+- Pull before starting work on the project.
+- Commit the task folder with each progress step; push before handing work over for review.
+- Commit only your own task folders. Folders of a task owned by another session belong to that session.
+
+## Moving a task to another device
+
+1. On the old device: commit and push.
+2. On the new device: `git pull`, then `python tools/taskspace.py large fetch <paths>` for the stored large files it needs.
+3. ARK links written as `task:<folder>/...` resolve on every device. Absolute paths stay as written, with their device.

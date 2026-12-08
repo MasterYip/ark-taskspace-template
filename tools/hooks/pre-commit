@@ -1,0 +1,32 @@
+#!/bin/sh
+# ARK task-space guard: refuse large files and obvious secrets in staged files.
+# Limit: ARK_TS_MAX_MB (default 20). Bypass once, deliberately: git commit --no-verify
+max_mb=${ARK_TS_MAX_MB:-20}
+max=$((max_mb * 1024 * 1024))
+list=$(git -c core.quotepath=off diff --cached --name-only --diff-filter=AM)
+[ -z "$list" ] && exit 0
+fail=0
+old_ifs=$IFS
+IFS='
+'
+for f in $list; do
+  size=$(git cat-file -s ":$f" 2>/dev/null || echo 0)
+  if [ "$size" -gt "$max" ]; then
+    echo "ark-taskspace: '$f' is $((size / 1048576)) MB (limit ${max_mb} MB)." >&2
+    echo "  Rebuildable: add an ignore rule. Important: python tools/taskspace.py large add '$f' --why '...'" >&2
+    fail=1
+    continue
+  fi
+  case "$f" in
+    *.png|*.jpg|*.jpeg|*.gif|*.webp|*.pdf|*.pptx|*.docx|*.xlsx) continue ;;
+  esac
+  if git show ":$f" 2>/dev/null | head -c 2000000 | grep -a -E -q \
+      -e 'arka_[A-Za-z0-9_-]{16,}' -e 'gh[pousr]_[A-Za-z0-9]{30,}' -e 'github_pat_[A-Za-z0-9_]{30,}' \
+      -e 'sk-[A-Za-z0-9_-]{20,}' -e 'AKIA[0-9A-Z]{16}' -e 'hf_[A-Za-z0-9]{30,}' \
+      -e '-----BEGIN [A-Z ]*PRIVATE KEY-----'; then
+    echo "ark-taskspace: '$f' looks like it holds a token or private key; remove it first." >&2
+    fail=1
+  fi
+done
+IFS=$old_ifs
+exit $fail
