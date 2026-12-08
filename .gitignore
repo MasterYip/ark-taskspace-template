@@ -144,4 +144,7 @@ desktop.ini
 **/artifacts/**/fake-home/
 **/artifacts/**/codex-home/
 **/artifacts/**/third_party/
+**/artifacts/**/ppa_condeval/
+**/artifacts/**/site/
+**/artifacts/**/env/
 **/artifacts/**/vendor/
