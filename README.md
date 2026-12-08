@@ -31,6 +31,19 @@ Under `artifacts/`, hand-written text and code is still kept: `.md`, `.py`, `.sh
 
 The pre-commit hook refuses any staged file over **5 MB** (`max_mb` in `.taskspace`, or `ARK_TS_MAX_MB`; adjustable, not a hard rule) and anything that looks like a token or private key.
 
+## What belongs in the repo: the agent check
+
+The ignore rules are the default, not the decision. Before committing a task folder, answer these for each file or group:
+
+1. **Reproducible?** Can the task or result be rebuilt from this repo plus the code-base repo (and the data named in `LARGE_FILES.tsv`)? If yes, leave the generated output out.
+2. **Delivery saved?** Is the final delivery — report, figure, video, talk deck or checkpoint — in git or in `LARGE_FILES.tsv`? If neither, put it there first.
+3. **Unique?** Is this hand-written knowledge (protocol, note, decision record, analysis) that exists nowhere else? Keep it in git.
+4. **Referenced?** Does a task `README.md`, an ARK task body or a report link to it? Keep the file or its manifest row.
+5. **Secret?** Does it hold a token, key or personal data? Never commit it.
+6. **Large?** Over `max_mb`? Make it a manifest row, not a blob.
+
+Apply this by judgement, not by extension. "Reproducible yes, delivery saved, not unique" means leave it out; "unique and not saved" means put it in git or the manifest. Record a deliberate exception in the task `README.md`.
+
 ## Large files
 
 Most large files are rebuildable (downloads, intermediate checkpoints, renders) and are **not** backed up. Only the ones that matter are copied.
