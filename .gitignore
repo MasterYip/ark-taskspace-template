@@ -152,3 +152,21 @@ desktop.ini
 # per-run code snapshots: the code base has its own remote; these are copies
 **/train/**/PDPlanner/
 **/analysis/**/PDPlanner/
+
+# vendored 3D assets and lockfiles (HOIManipGen: 400 MB -> 197 MB)
+*.stl
+*.STL
+*.obj
+*.OBJ
+*.glb
+*.gltf
+*.fbx
+*.usd
+*.usdz
+*.blend
+*.lock
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+uv.lock
+poetry.lock
