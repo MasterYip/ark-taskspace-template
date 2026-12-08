@@ -8,7 +8,7 @@
   python tools/taskspace.py large fetch [--store STORE] [PATH ...]
   python tools/taskspace.py large list
 
-STORE is a folder (local or mounted, e.g. /mnt/nas/masteryip/taskspace-large/<project>)
+STORE is a folder (local or mounted, e.g. /mnt/nas/<you>/taskspace-large/<project>)
 or an scp target user@host:/path. Default: env ARK_TS_LARGE_STORE, else the
 `store` line in .taskspace (one `key = value` per line, not tracked if it names a host).
 Only rows with important=yes are copied; other rows only record where a file came from.

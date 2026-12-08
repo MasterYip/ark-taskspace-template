@@ -40,7 +40,7 @@ git add LARGE_FILES.tsv && git commit -m "T-0042: record final checkpoint"
 ```
 
 - `--not-important` records where a file came from without copying it.
-- The store is `--store`, `ARK_TS_LARGE_STORE`, or `store = ...` in `.taskspace`: a folder such as `/mnt/nas/masteryip/taskspace-large/<project>`, or `user@host:/path` over scp for devices that cannot mount it.
+- The store is `--store`, `ARK_TS_LARGE_STORE`, or `store = ...` in `.taskspace`: a folder such as `/mnt/nas/<you>/taskspace-large/<project>`, or `user@host:/path` over scp for devices that cannot mount it.
 - `large verify` checks the copies; `large fetch` restores them on another device.
 
 ## Set up on a device
