@@ -6,7 +6,7 @@ downloads/
 artifacts/
 renders/
 logs/
-# a task may keep small chosen outputs here (still subject to the 20 MB guard)
+# a task may keep small chosen outputs here (still subject to the 5 MB guard)
 !artifacts/keep/
 !artifacts/keep/**
 
